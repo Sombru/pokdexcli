@@ -1,3 +1,3 @@
-module github.com/Sombru/pokedex
+module github.com/Sombru/pokedexcli
 
 go 1.27.4
