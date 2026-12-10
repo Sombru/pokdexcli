@@ -8,7 +8,9 @@ import (
 
 )
 type config struct {
-	commands map[string]cliCommand 
+	commands map[string]cliCommand
+	next_map string
+	prev_map string
 }
 
 type cliCommand struct {

@@ -16,6 +16,16 @@ func main() {
 				description: "Print help text",
 				callback:    commandHelp,
 			},
+			"map": {
+				name:        "map",
+				description: "Print 20 pokemon maps",
+				callback:    commandMap,
+			},
+			"mapb": {
+				name:        "map",
+				description: "Print 20 previous pokemon maps",
+				callback:    commandMapb,
+			},
 		},
 
 	}
