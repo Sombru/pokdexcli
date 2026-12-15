@@ -4,8 +4,6 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
-	"time"
-	"github.com/Sombru/pokedexcli/internal/pokecache"
 )
 
 // ListLocations -
@@ -14,10 +12,9 @@ func (c Client) ListLocations(pageURL string) (RespShallowLocations, error) {
 	if pageURL != "" {
 		url = pageURL
 	}
-	cache := pokecache.NewCache(5 * time.Minute)
 	var err error
 	
-	resp_data, ok := cache.Get(url)
+	resp_data, ok := c.cache.Get(url)
 	if ok { // cache hit
 		locationsResp := RespShallowLocations{}
 		err = json.Unmarshal(resp_data, &locationsResp)
@@ -42,7 +39,7 @@ func (c Client) ListLocations(pageURL string) (RespShallowLocations, error) {
 	if err != nil {
 		return RespShallowLocations{}, err
 	}
-	cache.Add(url, dat) // cache miss
+	c.cache.Add(url, dat) // cache miss
 
 	locationsResp := RespShallowLocations{}
 	err = json.Unmarshal(dat, &locationsResp)

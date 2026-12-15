@@ -5,10 +5,14 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
+
 	"github.com/Sombru/pokedexcli/internal/pokeapi"
 )
+
 type config struct {
 	commands map[string]cliCommand
+	pokedex map[string]pokeapi.RespShowPokemon
 	arg string
 	next_map string
 	prev_map string
@@ -28,6 +32,7 @@ func cleanInput(text string) []string {
 
 func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
+	cfg.pokeapiClient = pokeapi.NewClient(5 * time.Second, 5 *time.Minute)
 
 	for ;; {
 		fmt.Print("Pokedex > ")

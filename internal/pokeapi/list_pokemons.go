@@ -4,20 +4,17 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
-	"time"
 
-	"github.com/Sombru/pokedexcli/internal/pokecache"
 )
 
 func (c Client) ListPokemons(area string) (RespLocationPokemons, error) {
 	url := baseURL + "/location-area/" + area
-	cache := pokecache.NewCache(5 * time.Minute)
 	var err error
 
-	resp_data, ok := cache.Get(url)
+	resp_data, ok := c.cache.Get(url)
 	if ok {
 		pokemonsResp := RespLocationPokemons{}
-		err := json.Unmarshal(resp_data, &pokemonsResp)
+		err = json.Unmarshal(resp_data, &pokemonsResp)
 		if err != nil {
 			return	RespLocationPokemons{}, err
 		}
@@ -39,7 +36,7 @@ func (c Client) ListPokemons(area string) (RespLocationPokemons, error) {
 	if err != nil {
 		return RespLocationPokemons{}, err
 	}
-	cache.Add(url, dat) // cache miss
+	c.cache.Add(url, dat) // cache miss
 	pokemonsResp := RespLocationPokemons{}
 	err = json.Unmarshal(dat, &pokemonsResp)
 	if err != nil {

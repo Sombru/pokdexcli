@@ -1,8 +1,6 @@
 package main
 
-
-import (
-)
+import "github.com/Sombru/pokedexcli/internal/pokeapi"
 
 func main() {
 	cfg := config {
@@ -32,7 +30,18 @@ func main() {
 				description: "Explore selected pokemon area",
 				callback: commandExpolre,
 			},
+			"catch" : {
+				name: "catch",
+				description: "Catch the pokemon",
+				callback: commandCatch,
+			},
+			"inspect" : {
+				name: "inspect",
+				description: "Inspect a pokemon",
+				callback: commandInspect,
+			},
 		},
+		pokedex: make(map[string]pokeapi.RespShowPokemon),
 
 	}
 
