@@ -23,9 +23,14 @@ func main() {
 				callback:    commandMap,
 			},
 			"mapb": {
-				name:        "map",
+				name:        "mapb",
 				description: "Print 20 previous pokemon maps",
 				callback:    commandMapb,
+			},
+			"explore" : {
+				name: "explore",
+				description: "Explore selected pokemon area",
+				callback: commandExpolre,
 			},
 		},
 

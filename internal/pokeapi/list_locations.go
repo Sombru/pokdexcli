@@ -15,10 +15,9 @@ func (c Client) ListLocations(pageURL string) (RespShallowLocations, error) {
 		url = pageURL
 	}
 	cache := pokecache.NewCache(5 * time.Minute)
-	req_url := url
 	var err error
 	
-	resp_data, ok := cache.Get(req_url)
+	resp_data, ok := cache.Get(url)
 	if ok { // cache hit
 		locationsResp := RespShallowLocations{}
 		err = json.Unmarshal(resp_data, &locationsResp)

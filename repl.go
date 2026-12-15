@@ -9,6 +9,7 @@ import (
 )
 type config struct {
 	commands map[string]cliCommand
+	arg string
 	next_map string
 	prev_map string
 	pokeapiClient    pokeapi.Client
@@ -34,9 +35,11 @@ func startRepl(cfg *config) {
 			continue
 		}
 		input := scanner.Text()
-		input = cleanInput(input)[0]
-		
-		command, ok := cfg.commands[input]
+		args := cleanInput(input)
+		command, ok := cfg.commands[args[0]]
+		if len(args) > 1 {
+			cfg.arg = args[1]
+		}		
 		if ok {
 			err := command.callback(cfg)
 			if err != nil {
