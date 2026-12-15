@@ -42,7 +42,7 @@ func startRepl(cfg *config) {
 			if err != nil {
 				fmt.Println(err)
 			}
-			continue
+			continue	
 		} else {
 			fmt.Println("Unknown command")
 		}
