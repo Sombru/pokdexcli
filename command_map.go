@@ -1,93 +1,41 @@
 package main
 
 import (
-	"encoding/json"
+	"errors"
 	"fmt"
-	"io"
-	"net/http"
 )
 
-
-type PokeMap struct {
-	Count    int    `json:"count"`
-	Next     string `json:"next"`
-	Previous string `json:"previous"`
-	Results  []struct {
-		Name string `json:"name"`
-		URL  string `json:"url"`
-	} `json:"results"`
-}
-
 func commandMap(cfg *config) error {
-	var res *http.Response
-	var err error
-
-	if len(cfg.next_map) > 0 {
-		res, err = http.Get(cfg.next_map)
-	} else {
-		res, err = http.Get("https://pokeapi.co/api/v2/location-area/")
-	}
-
-	if err != nil {
-		fmt.Println("Error accessing pokedex api")
-		return err
-	}
-
-	body, err := io.ReadAll(res.Body)
-	res.Body.Close()
-
-	if err != nil {
-		fmt.Println("Error reading pokedex api response")
-		return err
-	}
-
-	// fmt.Printf("res: %s", body)
-	poke_map := PokeMap{}
-	err = json.Unmarshal(body, &poke_map)
+	locationsResp, err := cfg.pokeapiClient.ListLocations(cfg.next_map)
 	if err != nil {
 		return err
 	}
-	for _, v := range poke_map.Results {
-		fmt.Println(v.Name)
-	}
-	// fmt.Println(poke_map.Next)
-	cfg.next_map = poke_map.Next
-	cfg.prev_map = poke_map.Previous
+
+	cfg.next_map = locationsResp.Next
+	cfg.prev_map = locationsResp.Previous
 	
+
+	for _, loc := range locationsResp.Results {
+		fmt.Println(loc.Name)
+	}
 	return nil
 }
 
 func commandMapb(cfg *config) error {
-	var res *http.Response
-	var err error
-
-	if len(cfg.prev_map) > 0 {
-		res, err = http.Get(cfg.prev_map)
-	} else {
-		res, err = http.Get("https://pokeapi.co/api/v2/location-area/")
+	if cfg.prev_map == "" {
+		return errors.New("you're on the first page")
 	}
 
-	body, err := io.ReadAll(res.Body)
-	res.Body.Close()
-
-	if err != nil {
-		fmt.Println("Error reading pokedex api response")
-		return err
-	}
-
-	// fmt.Printf("res: %s", body)
-	poke_map := PokeMap{}
-	err = json.Unmarshal(body, &poke_map)
+	locationResp, err := cfg.pokeapiClient.ListLocations(cfg.prev_map)
 	if err != nil {
 		return err
 	}
-	for _, v := range poke_map.Results {
-		fmt.Println(v.Name)
-	}
-	// fmt.Println(poke_map.Next)
-	cfg.next_map = poke_map.Next
-	cfg.prev_map = poke_map.Previous
 
-	
+	cfg.next_map = locationResp.Next
+	cfg.prev_map = locationResp.Previous
+
+	for _, loc := range locationResp.Results {
+		fmt.Println(loc.Name)
+	}
 	return nil
 }

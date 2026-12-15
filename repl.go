@@ -5,12 +5,13 @@ import (
 	"fmt"
 	"os"
 	"strings"
-
+	"github.com/Sombru/pokedexcli/internal/pokeapi"
 )
 type config struct {
 	commands map[string]cliCommand
 	next_map string
 	prev_map string
+	pokeapiClient    pokeapi.Client
 }
 
 type cliCommand struct {
@@ -27,7 +28,6 @@ func cleanInput(text string) []string {
 func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
 
-
 	for ;; {
 		fmt.Print("Pokedex > ")
 		if (!scanner.Scan()) {
@@ -38,7 +38,11 @@ func startRepl(cfg *config) {
 		
 		command, ok := cfg.commands[input]
 		if ok {
-			command.callback(cfg)
+			err := command.callback(cfg)
+			if err != nil {
+				fmt.Println(err)
+			}
+			continue
 		} else {
 			fmt.Println("Unknown command")
 		}

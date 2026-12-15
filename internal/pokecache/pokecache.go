@@ -15,18 +15,15 @@ type Cache struct {
 	mu *sync.Mutex
 }
 
-
-
-
 // loop over each entry in map and remove it was created after the interval
-func (c *Cache) reapLoop(interval time.Duration) {
+func (c Cache) reapLoop(interval time.Duration) {
 	ticker := time.NewTicker(interval)
 	for range ticker.C {
 		c.reap(time.Now(), interval)
 	}
 }
 
-func (c *Cache) reap(now time.Time, last time.Duration) {
+func (c Cache) reap(now time.Time, last time.Duration) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	for k, v := range c.cache {
